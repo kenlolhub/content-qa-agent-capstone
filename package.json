@@ -1,0 +1,15 @@
+{
+  "name": "content-qa-agent-capstone",
+  "version": "1.0.0",
+  "description": "Sanitized, standalone capstone demo of a human-in-the-loop content QA agent for multi-platform, multi-language (EN/ZH) marketing and social content review.",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "license": "MIT",
+  "private": true,
+  "dependencies": {}
+}

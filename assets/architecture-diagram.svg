@@ -1,0 +1,95 @@
+<svg viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="#ffffff"/>
+
+  <text x="600" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Content QA Agent — Architecture</text>
+  <text x="600" y="56" text-anchor="middle" font-size="13" fill="#64748b">Multi-agent, human-in-the-loop review pipeline (advisory only — no auto-publish, no score/grade)</text>
+
+  <!-- Draft submission -->
+  <rect x="470" y="80" width="260" height="46" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="600" y="108" text-anchor="middle" font-size="14" fill="#312e81">Draft content submitted (text + image OCR)</text>
+  <line x1="600" y1="126" x2="600" y2="152" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Input normalizer -->
+  <rect x="470" y="154" width="260" height="46" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="600" y="182" text-anchor="middle" font-size="14" fill="#1e293b">Input Normalizer</text>
+  <line x1="600" y1="200" x2="600" y2="226" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Orchestrator -->
+  <rect x="430" y="228" width="340" height="52" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="600" y="258" text-anchor="middle" font-size="15" font-weight="700" fill="#164e63">Orchestrator Agent</text>
+  <text x="600" y="272" text-anchor="middle" font-size="11" fill="#0e7490">fans out · collects · aggregates</text>
+
+  <!-- Fan-out lines to 5 specialist boxes -->
+  <line x1="600" y1="280" x2="120" y2="330" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)"/>
+  <line x1="600" y1="280" x2="340" y2="330" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)"/>
+  <line x1="600" y1="280" x2="600" y2="330" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)"/>
+  <line x1="600" y1="280" x2="860" y2="330" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)"/>
+  <line x1="600" y1="280" x2="1080" y2="330" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- Specialist boxes row -->
+  <g font-size="12.5">
+    <rect x="20" y="332" width="200" height="80" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="120" y="356" text-anchor="middle" font-weight="700" fill="#7c2d12">Style / Clarity Checker</text>
+    <text x="120" y="374" text-anchor="middle" fill="#7c2d12">typos, spacing, tone,</text>
+    <text x="120" y="390" text-anchor="middle" fill="#7c2d12">grammar, brand voice</text>
+
+    <rect x="240" y="332" width="200" height="80" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="340" y="356" text-anchor="middle" font-weight="700" fill="#7f1d1d">Fact / Claim Checker</text>
+    <text x="340" y="374" text-anchor="middle" fill="#7f1d1d">unsupported claims,</text>
+    <text x="340" y="390" text-anchor="middle" fill="#7f1d1d">research overclaims</text>
+
+    <rect x="500" y="332" width="200" height="80" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="600" y="356" text-anchor="middle" font-weight="700" fill="#14532d">Event-Info Checker</text>
+    <text x="600" y="374" text-anchor="middle" fill="#14532d">date/time/venue,</text>
+    <text x="600" y="390" text-anchor="middle" fill="#14532d">missing registration link</text>
+
+    <rect x="760" y="332" width="200" height="80" rx="8" fill="#fdf4ff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="860" y="356" text-anchor="middle" font-weight="700" fill="#701a75">Risk / Policy Checker</text>
+    <text x="860" y="374" text-anchor="middle" fill="#701a75">privacy, political sensitivity,</text>
+    <text x="860" y="390" text-anchor="middle" fill="#701a75">misinformation</text>
+
+    <rect x="980" y="332" width="200" height="80" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="1080" y="356" text-anchor="middle" font-weight="700" fill="#1e3a8a">Bilingual Parity Checker</text>
+    <text x="1080" y="374" text-anchor="middle" fill="#1e3a8a">EN vs ZH (繁/簡) meaning</text>
+    <text x="1080" y="390" text-anchor="middle" fill="#1e3a8a">&amp; tone consistency</text>
+  </g>
+
+  <!-- Optional visual/OCR checker note -->
+  <rect x="500" y="430" width="200" height="46" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="600" y="450" text-anchor="middle" font-size="12" fill="#475569">Visual / OCR Checker</text>
+  <text x="600" y="465" text-anchor="middle" font-size="10.5" fill="#64748b">(vision model — carousels &amp; in-image text)</text>
+  <line x1="600" y1="412" x2="600" y2="430" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <!-- converge to aggregator -->
+  <line x1="120" y1="412" x2="580" y2="500" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="340" y1="412" x2="585" y2="500" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="600" y1="476" x2="600" y2="500" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)"/>
+  <line x1="860" y1="412" x2="615" y2="500" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="1080" y1="412" x2="620" y2="500" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Aggregator -->
+  <rect x="420" y="502" width="360" height="52" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="600" y="532" text-anchor="middle" font-size="14" font-weight="700" fill="#713f12">Evidence + Confidence Aggregator</text>
+  <line x1="600" y1="554" x2="600" y2="580" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Structured report -->
+  <rect x="420" y="582" width="360" height="52" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="600" y="605" text-anchor="middle" font-size="14" font-weight="700" fill="#064e3b">Structured QA Report</text>
+  <text x="600" y="622" text-anchor="middle" font-size="11" fill="#065f46">readiness label, findings, suggested rewrite — no score/grade</text>
+  <line x1="600" y1="634" x2="600" y2="660" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Human decision -->
+  <rect x="420" y="662" width="360" height="52" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+  <text x="600" y="686" text-anchor="middle" font-size="14" font-weight="700" fill="#881337">Human Editor Decision</text>
+  <text x="600" y="702" text-anchor="middle" font-size="11" fill="#9f1239">accept / revise / reject — final call stays human</text>
+
+  <!-- loop back -->
+  <path d="M 420 688 C 260 688 260 200 470 200" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="150" y="440" text-anchor="middle" font-size="11" fill="#64748b" transform="rotate(-90 150 440)">revise &amp; resubmit</text>
+</svg>
