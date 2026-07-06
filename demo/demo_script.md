@@ -77,7 +77,7 @@
 > It's a human-in-the-loop agent. It doesn't replace the editor. It just makes sure that after revision twenty-one, someone — something — still has fresh eyes.
 > Content QA Agent. Built for the AI Agents Intensive Vibe Coding Capstone, Agents for Business track."
 
-**End card text:** Content QA Agent — GitHub: `<repo URL>` — Kaggle Writeup: `<writeup URL>`
+**End card text:** Content QA Agent — GitHub: `github.com/kenlolhub/content-qa-agent-capstone` — Kaggle Writeup: `<writeup URL, added at submission>`
 
 ---
 
