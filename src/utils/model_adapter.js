@@ -231,6 +231,20 @@ function mockRiskCheck(text, lower, draft) {
     });
   });
 
+  // Naming identifiable individuals (patients, participants, minors) in a public
+  // post is a consent question, not a spelling question — flag it even though
+  // no PII pattern (email/phone/ID) actually appears in the text.
+  if (/\b(patient|research )?participants?\b/i.test(text) && /\bmeet\b|\bfeatur(e|ing)\b|\bmet\b/i.test(text)) {
+    findings.push({
+      severity: 'medium',
+      category: 'privacy_risk',
+      detail: 'Text offers to publicly identify or feature patients/research participants.',
+      evidence: text.match(/[^.]*\bparticipants?\b[^.]*\./i)[0].trim(),
+      recommendation: 'Confirm explicit, documented consent for any public reference to identifiable patients or participants before publishing; consider anonymized language if consent is not confirmed.',
+    });
+    risk.privacyRisk = risk.privacyRisk === 'high' ? 'high' : 'medium';
+  }
+
   // Event completeness: relative date without explicit date, or missing venue/link.
   const hasRelativeDate = RELATIVE_DATE_PHRASES.some((phrase) => lower.includes(phrase));
   const hasExplicitDate = /\b\d{1,2}[/-]\d{1,2}([/-]\d{2,4})?\b/.test(text) ||
