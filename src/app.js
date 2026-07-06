@@ -19,7 +19,7 @@ const EXAMPLES_DIR = path.join(__dirname, '..', 'examples');
 // of it instead, so the CLI demo and the checked-in examples stay in sync.
 const FALLBACK_DRAFTS = [
   {
-    label: 'Sample 1 — "Revision blindness" catch (Instagram, EN + Simplified Chinese)',
+    label: 'Sample 1 — "Revision blindness" catch across 3 markets (Instagram: International/Hong Kong/Mainland China)',
     draft: {
       platform: 'instagram',
       language: 'en',
@@ -27,13 +27,16 @@ const FALLBACK_DRAFTS = [
         'Join us this Friday for the Northshore University  Alumni Homecoming Mixer! ' +
         'Reconnect with old friends, enjoy live music, and recieve a free welcome gift at the door. ' +
         'Doors open 6pm, Main Quad Lawn.',
-      zhText:
+      hkText:
+        '歡迎大家本週五參加西北大學校友返校聯誼會！重溫舊日情誼，欣賞現場音樂表演，' +
+        '到場即可免費領取紀念禮品。晚上六點，主草坪開放入場。',
+      cnText:
         '欢迎大家下周五参加西北大学校友返校联谊会!重温旧友情谊，欣赏现场音乐表演，' +
         '凭门票免费领取纪念礼品。晚上六点，主草坪开放入场。',
     },
   },
   {
-    label: 'Sample 2 — Research overclaim + missing event details (Facebook/LinkedIn, EN)',
+    label: 'Sample 2 — Research overclaim + missing event details (Facebook/LinkedIn, International only)',
     draft: {
       platform: 'facebook',
       language: 'en',
@@ -47,9 +50,17 @@ const FALLBACK_DRAFTS = [
 
 /**
  * Extracts a usable draft.text out of a checked-in examples/sample_input_0N.md
- * file by pulling the first blockquote line(s). Falls back to null (caller
- * uses the embedded fixture) if the file is missing or unparsable — this
- * demo must never hard-depend on files that may not exist yet.
+ * file by pulling blockquote lines. Falls back to null (caller uses the
+ * embedded fixture) if the file is missing or unparsable — this demo must
+ * never hard-depend on files that may not exist yet.
+ *
+ * Convention (matches how sample_input_01.md is written): the first
+ * blockquote is the International (English) version; among any CJK
+ * blockquotes that follow, in file order, the first is Hong Kong (Traditional
+ * Chinese) and the second is Mainland China (Simplified Chinese). This is a
+ * file-ordering convention for this demo, not real script detection — a
+ * production system would tag market fields explicitly rather than infer
+ * them from position.
  */
 function tryLoadExampleFile(n) {
   const filePath = path.join(EXAMPLES_DIR, `sample_input_0${n}.md`);
@@ -61,11 +72,13 @@ function tryLoadExampleFile(n) {
       .filter((line) => line.trim().startsWith('>'))
       .map((line) => line.replace(/^>\s?/, '').trim());
     if (quoteLines.length === 0) return null;
-    // First blockquote = primary (English) text; second, if present and
-    // contains CJK characters, is treated as the secondary-language draft.
     const text = quoteLines[0];
-    const zhCandidate = quoteLines.find((l, i) => i > 0 && /[一-鿿]/.test(l));
-    return { text, zhText: zhCandidate || null };
+    const cjkQuotes = quoteLines.filter((l, i) => i > 0 && /[一-鿿]/.test(l));
+    return {
+      text,
+      hkText: cjkQuotes[0] || null,
+      cnText: cjkQuotes[1] || null,
+    };
   } catch (e) {
     return null;
   }
@@ -116,9 +129,13 @@ function renderMarkdownReport(label, report) {
   lines.push('');
   lines.push(`> ${report.suggestedRewrite.text}`);
   lines.push('');
-  if (report.bilingualParityNote) {
-    lines.push('## Bilingual Parity Note');
-    lines.push(report.bilingualParityNote);
+  if (report.marketParity && report.marketParity.length > 0) {
+    lines.push('## Cross-Market Parity');
+    report.marketParity.forEach((entry) => {
+      const badge = entry.status === 'aligned' ? '✅ aligned' : '⚠️ mismatch';
+      lines.push(`- **${entry.market}** — ${badge}`);
+      entry.notes.forEach((note) => lines.push(`  - ${note}`));
+    });
     lines.push('');
   }
   if (report.evidenceNeeded.length > 0) {

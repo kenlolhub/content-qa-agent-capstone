@@ -2,12 +2,13 @@
 // three specialists' findings, since its job is synthesis (draft a fix) not
 // independent discovery.
 //
-// WHY the bilingual parity check lives here rather than in style_checker: it
-// is not a per-language quality check (each version can be individually
-// flawless) but a cross-language agreement check — does the Chinese draft
-// promise the same thing as the English draft? A translator/editor working
-// only inside one language's text has no way to catch that class of error;
-// only a step that reads both drafts side by side can.
+// WHY the cross-market parity check lives here rather than in style_checker:
+// it is not a per-market quality check (each market's version can be
+// individually flawless) but a cross-market agreement check — does the Hong
+// Kong or Mainland China version promise the same thing as the International
+// version? A translator/editor working only inside one market's text has no
+// way to catch that class of error; only a step that reads all supplied
+// market versions side by side can.
 
 const fs = require('fs');
 const path = require('path');
@@ -28,7 +29,7 @@ async function runRewrite(draft, priorFindings, options = {}) {
   return {
     agent: 'rewrite_agent',
     suggestedRewrite: result.suggestedRewrite || { platform: draft.platform, text: draft.text },
-    bilingualParityNote: result.bilingualParityNote || null,
+    marketParity: result.marketParity || [],
   };
 }
 

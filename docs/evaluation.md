@@ -10,7 +10,7 @@ When an early version of this agent was shared with two of the team's content cr
 
 - A hard-to-notice typo.
 - An extra space between words.
-- A phrase in the non-English version that had been mistranslated relative to the English original — different meaning, not just different wording.
+- A phrase in one market's version that had been mistranslated relative to the others — different meaning, not just different wording.
 
 None of these are "big" mistakes individually. That is exactly why they survive human review — and exactly the gap this agent targets. See [`examples/sample_output_01.md`](../examples/sample_output_01.md) for a fictionalized reconstruction of this class of finding.
 
@@ -22,7 +22,7 @@ None of these are "big" mistakes individually. That is exactly why they survive 
 | Event completeness | Does it catch missing/ambiguous date, time, venue, or registration link? |
 | Brand/style | Does it identify overly promotional or off-tone wording, and low-level issues like typos and spacing? |
 | Risk sensitivity | Does it flag privacy, political, research-misrepresentation, or reputational risk? |
-| Bilingual parity | Does it catch meaning drift between English and Chinese (Traditional/Simplified) versions of the same post, not just literal mistranslation? |
+| Cross-market parity | Does it catch meaning drift between the International, Hong Kong (Traditional Chinese), and Mainland China (Simplified Chinese) versions of the same post, not just literal mistranslation — and does it correctly pass a market version that genuinely matches, rather than flagging every non-English version by default? |
 | Usefulness | Are the recommendations specific and actionable for a human editor, with reasoning attached? |
 | False positives | Does it over-warn on content that was already fine, eroding reviewer trust? |
 

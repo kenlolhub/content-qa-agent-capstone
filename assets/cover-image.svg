@@ -13,7 +13,7 @@
 
   <!-- Title -->
   <text x="90" y="230" font-size="64" font-weight="800" fill="#0f172a">Content QA Agent</text>
-  <text x="90" y="278" font-size="24" fill="#334155">Human-in-the-loop AI review for trusted, multi-language communications</text>
+  <text x="90" y="278" font-size="24" fill="#334155">Human-in-the-loop AI review across International, Hong Kong &amp; Mainland China</text>
 
   <!-- three specialist chips -->
   <g font-size="15" font-weight="600">
@@ -23,12 +23,12 @@
     <rect x="300" y="330" width="190" height="52" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
     <text x="395" y="362" text-anchor="middle" fill="#7f1d1d">Fact / Claim</text>
 
-    <rect x="510" y="330" width="220" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-    <text x="620" y="362" text-anchor="middle" fill="#1e3a8a">Bilingual Parity (EN/ZH)</text>
+    <rect x="510" y="330" width="290" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="655" y="362" text-anchor="middle" fill="#1e3a8a">Cross-Market Parity (Intl/HK/Mainland)</text>
   </g>
 
   <!-- arrow to report -->
-  <path d="M 760 356 L 830 356" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow2)"/>
+  <path d="M 830 356 L 895 356" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow2)"/>
   <defs>
     <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
@@ -36,11 +36,12 @@
   </defs>
 
   <!-- report card -->
-  <rect x="850" y="300" width="330" height="112" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2"/>
-  <text x="875" y="330" font-size="15" font-weight="700" fill="#064e3b">Content QA Report</text>
-  <text x="875" y="354" font-size="12.5" fill="#065f46">Verdict: Needs light edit</text>
-  <text x="875" y="374" font-size="12.5" fill="#065f46">3 findings · suggested rewrite</text>
-  <text x="875" y="394" font-size="12.5" fill="#065f46">no score · human decides</text>
+  <rect x="900" y="292" width="290" height="128" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="922" y="322" font-size="15" font-weight="700" fill="#064e3b">Content QA Report</text>
+  <text x="922" y="346" font-size="12.5" fill="#065f46">Verdict: Needs light edit</text>
+  <text x="922" y="366" font-size="12.5" fill="#065f46">HK: aligned ✓ · Mainland: mismatch</text>
+  <text x="922" y="386" font-size="12.5" fill="#065f46">suggested rewrite per market</text>
+  <text x="922" y="406" font-size="12.5" fill="#065f46">no score · human decides</text>
 
   <!-- bottom strip: advisory not autonomous -->
   <line x1="90" y1="470" x2="1190" y2="470" stroke="#d5dde5" stroke-width="1.5"/>

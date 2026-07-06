@@ -54,7 +54,7 @@ async function reviewDraft(rawDraft, options = {}) {
   // only classifies into one of four fixed qualitative buckets.
   const aggregate = aggregateFindings(allFindings, riskResult.riskAssessment, draft);
 
-  // Step 3: rewrite + bilingual parity, run last because it consumes the
+  // Step 3: rewrite + cross-market parity, run last because it consumes the
   // aggregated findings rather than discovering new ones independently.
   const rewriteResult = await runRewrite(draft, allFindings, options);
 
@@ -63,7 +63,7 @@ async function reviewDraft(rawDraft, options = {}) {
     findings: allFindings,
     riskAssessment: riskResult.riskAssessment,
     suggestedRewrite: rewriteResult.suggestedRewrite,
-    bilingualParityNote: rewriteResult.bilingualParityNote,
+    marketParity: rewriteResult.marketParity,
     evidenceNeeded: aggregate.evidenceNeeded,
     approvalRecommendation: aggregate.approvalRecommendation,
     // Included for transparency/debuggability, not part of the "official"

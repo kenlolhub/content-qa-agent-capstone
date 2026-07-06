@@ -319,51 +319,68 @@ function mockRewrite(text, draft) {
   rewritten = rewritten.replace(/\s([,.;:!?])/g, '$1');
   rewritten = rewritten.replace(/!!+/g, '!');
 
-  let bilingualParityNote = null;
-  if (draft.zhText) {
-    bilingualParityNote = compareBilingualParity(text, draft.zhText);
+  const marketParity = [];
+  if (draft.hkText) {
+    marketParity.push(compareMarketParity('Hong Kong (Traditional Chinese)', text, draft.hkText));
+  }
+  if (draft.cnText) {
+    marketParity.push(compareMarketParity('Mainland China (Simplified Chinese)', text, draft.cnText));
   }
 
   return {
     suggestedRewrite: { platform: draft.platform, text: rewritten },
-    bilingualParityNote,
+    marketParity,
   };
 }
 
 /**
- * Bilingual parity is its own check (not folded into style_checker) because the
- * failure mode is different: two texts can each be individually well-written
- * and typo-free, yet disagree on facts (dates, offers, conditions) once
- * translated — exactly the "revision blindness" case that slips past reviewers
- * who only proofread each language in isolation.
+ * Cross-market parity is its own check (not folded into style_checker) because
+ * the failure mode is different: the International, Hong Kong, and Mainland
+ * China versions can each be individually well-written and typo-free, yet
+ * disagree on facts (dates, offers, conditions) once compared side by side —
+ * exactly the "revision blindness" case that slips past reviewers who only
+ * proofread one market's version in isolation.
+ *
+ * WHY report "aligned" explicitly rather than only ever emitting mismatches:
+ * a checker that only ever produces warnings looks the same whether it's
+ * being precise or just guessing. Confirming a market version as aligned is
+ * itself useful signal — for example, the Hong Kong version in this demo's
+ * sample content correctly matches International and should never be flagged
+ * just because it exists in a different script.
  */
-function compareBilingualParity(enText, zhText) {
-  const enLower = enText.toLowerCase();
+function compareMarketParity(marketLabel, intlText, marketText) {
+  const intlLower = intlText.toLowerCase();
   const notes = [];
 
-  const enHasRelativeDate = RELATIVE_DATE_PHRASES.some((p) => enLower.includes(p));
-  const zhDateMarkers = { '下周': 'next week', '这周': 'this week', '這週': 'this week', '下週': 'next week' };
-  const zhHit = Object.keys(zhDateMarkers).find((k) => zhText.includes(k));
-  if (enHasRelativeDate && zhHit) {
-    const enPhrase = RELATIVE_DATE_PHRASES.find((p) => enLower.includes(p));
-    if (!enPhrase.includes('next') && zhDateMarkers[zhHit].includes('next')) {
+  const intlHasRelativeDate = RELATIVE_DATE_PHRASES.some((p) => intlLower.includes(p));
+  const dateMarkers = { '下周': 'next week', '这周': 'this week', '這週': 'this week', '下週': 'next week' };
+  const dateHit = Object.keys(dateMarkers).find((k) => marketText.includes(k));
+  if (intlHasRelativeDate && dateHit) {
+    const intlPhrase = RELATIVE_DATE_PHRASES.find((p) => intlLower.includes(p));
+    if (!intlPhrase.includes('next') && dateMarkers[dateHit].includes('next')) {
       notes.push(
-        `Date mismatch: English says "${enPhrase}" while the Chinese text implies "${zhDateMarkers[zhHit]}" (${zhHit}). Confirm the actual event date and align both versions.`
+        `Date mismatch: the International version says "${intlPhrase}" while the ${marketLabel} version implies "${dateMarkers[dateHit]}" (${dateHit}). Confirm the actual event date and align all market versions.`
       );
     }
   }
 
   // "with a ticket" / condition-add mismatch — a mistranslation that changes the offer.
-  if (zhText.includes('凭门票') && !/ticket/i.test(enText)) {
+  if (marketText.includes('凭门票') && !/ticket/i.test(intlText)) {
     notes.push(
-      'Conditional mismatch: the Chinese text requires "凭门票" (with a ticket) but the English text states no such requirement — this changes the offer between language versions.'
+      `Conditional mismatch: the ${marketLabel} version requires "凭门票" (with a ticket) but the International version states no such requirement — this changes the offer between market versions.`
     );
   }
 
   if (notes.length === 0) {
-    return 'No obvious parity conflicts detected between the English and Chinese drafts (heuristic check only — a bilingual human reviewer should still confirm nuance and tone).';
+    return {
+      market: marketLabel,
+      status: 'aligned',
+      notes: [
+        `No parity conflicts detected between the International and ${marketLabel} versions (heuristic check only — a human reviewer fluent in both should still confirm cultural nuance and tone).`,
+      ],
+    };
   }
-  return notes.join(' ');
+  return { market: marketLabel, status: 'mismatch', notes };
 }
 
 /**

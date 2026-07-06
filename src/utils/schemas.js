@@ -54,8 +54,12 @@ function normalizeDraft(raw) {
     text,
     platform,
     language,
-    // Secondary-language draft, if the editor supplied one, for bilingual parity checks.
-    zhText: typeof raw.zhText === 'string' ? raw.zhText.trim() : null,
+    // `text` above is always the International (English) version. hkText and
+    // cnText are the Hong Kong (Traditional Chinese) and Mainland China
+    // (Simplified Chinese) market versions, if the editor supplied them, for
+    // the cross-market parity check (see model_adapter.js).
+    hkText: typeof raw.hkText === 'string' ? raw.hkText.trim() : null,
+    cnText: typeof raw.cnText === 'string' ? raw.cnText.trim() : null,
     imageOcrText: typeof raw.imageOcrText === 'string' ? raw.imageOcrText.trim() : null,
     eventDate: typeof raw.eventDate === 'string' ? raw.eventDate.trim() : null,
     links: Array.isArray(raw.links) ? raw.links.filter((l) => typeof l === 'string') : [],
@@ -92,7 +96,7 @@ function emptyReport() {
       brandStyleRisk: 'none',
     },
     suggestedRewrite: { platform: null, text: null },
-    bilingualParityNote: null,
+    marketParity: [],
     evidenceNeeded: [],
     approvalRecommendation: null,
   };
